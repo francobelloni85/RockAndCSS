@@ -1,0 +1,137 @@
+{
+  "story": "Tutto inizia nel 1981, nei cantieri romani, dove un gruppo di ragazzi inizia a organizzare iniziative di solidarietà nei confronti dei combattenti palestinesi, del Fronte Sandinista di Liberazione Nazionale in Nicaragua e del Fronte Farabundo Martí per la Liberazione Nazionale in El Salvador, arrivando persino a costruire scuole e alloggi in quei paesi.\n\nNel 1987 i membri del gruppo decidono di formare una band vera e propria, la \"Brigata di Lavoro\", ispirandosi ai grandi gruppi punk rock e ska socialmente impegnati — in primis i The Clash e i The Specials. La band diventa presto la Banda Bassotti.\n\nNel 1991 partecipano al progetto collettivo «Balla e difendi», incidendo i brani Sveglia e All Are Equal for the Law. Il successo di questi primi pezzi li spinge a incidere il primo album: «Figli della stessa rabbia» (1992), un concentrato di ska-punk che affronta la lotta di classe e denuncia il sistema politico italiano. La maggior parte dei testi è scritta da Angelo «Sigaro» Conti, operaio edile e chitarrista, che aveva partecipato personalmente alla costruzione di una scuola a MuiMui, in Nicaragua.\n\nNel 1994 esce il mini-CD «Bella ciao», che verrà suonato in Salvador durante le prime elezioni libere dopo undici anni. Nel 1995 la band si trasferisce per due settimane nei Paesi Baschi e con l'assistenza tecnica di Kaki Arkarazo (chitarrista dei Negu Gorriak) incide «Avanzo de cantiere», il loro disco più maturo. Kaki Arkarazo diventa da quel momento il tecnico ufficiale della banda.\n\nNel 1996, per le difficoltà a conciliare il lavoro in cantiere con i concerti e per problemi economici, la Banda Bassotti si scioglie.\n\nNel 2001 tornano insieme per festeggiare con i Negu Gorriak la vittoria in un processo giudiziario. Il 17 marzo 2001, davanti a novemila persone al Centro Sociale Villaggio Globale di Roma, registrano il doppio live «Un altro giorno d'amore». Da lì riparte un tour mondiale che li porta dal Giappone alla Germania.\n\nNei primi anni 2000 escono «L'altra faccia dell'impero» (2002), «Así es mi vida» (2003, album di cover rivoluzionarie), «Amore e odio» (2004) e «Vecchi cani bastardi» (2006), che rende omaggio ai Los Fabulosos Cadillacs e ai Clash. Nel 2008 esce «Viento, lucha y sol» e nel 2010 il doppio live «Check Point Kreuzberg - Live at SO36 - Berlin».\n\nL'11 dicembre 2018 muore Angelo «Sigaro» Conti, chitarrista e voce storica della band. Un vuoto enorme, ma la Banda Bassotti continua a suonare portando avanti il suo messaggio. Nel 2021 esce «Avanti uniti», il loro album più recente.",
+
+  "timeline": [
+    { "year": 1981, "event": "Nasce il nucleo del gruppo nei cantieri romani, impegnato in attività di solidarietà internazionale con Nicaragua, El Salvador e Palestina." },
+    { "year": 1987, "event": "La band si forma ufficialmente come 'Brigata di Lavoro', ispirandosi ai The Clash e ai The Specials. Nasce la Banda Bassotti." },
+    { "year": 1991, "event": "Partecipano al progetto collettivo 'Balla e difendi' con i pezzi Sveglia e All Are Equal for the Law." },
+    { "year": 1992, "event": "Esce il primo album 'Figli della stessa rabbia' su Gridalo Forte Records. Diventa un classico dello ska-punk italiano." },
+    { "year": 1994, "event": "Esce il mini-CD 'Bella ciao', suonato in Salvador durante le prime elezioni libere dopo l'undici anni di guerra civile." },
+    { "year": 1995, "event": "Si trasferiscono nei Paesi Baschi e incidono 'Avanzo de cantiere' con la produzione di Kaki Arkarazo (Negu Gorriak). È la consacrazione internazionale." },
+    { "year": 1996, "event": "La band si scioglie per le difficoltà a conciliare il lavoro in cantiere con l'attività musicale." },
+    { "year": 2001, "event": "La Banda si riunisce e il 17 marzo registra il doppio live 'Un altro giorno d'amore' al Villaggio Globale di Roma davanti a 9.000 persone." },
+    { "year": 2002, "event": "Esce 'L'altra faccia dell'impero', il loro ritorno in studio dopo lo scioglimento." },
+    { "year": 2003, "event": "Esce 'Así es mi vida', album di cover di canzoni rivoluzionarie da tutto il mondo riarrangiate in chiave ska-punk." },
+    { "year": 2004, "event": "Esce 'Amore e odio', con sonorità più melodiche. Partecipano al Concertone del Primo Maggio a Roma." },
+    { "year": 2006, "event": "Esce 'Vecchi cani bastardi', omaggio ai Los Fabulosos Cadillacs e ai Clash, con la cover di Revolution Rock." },
+    { "year": 2008, "event": "Esce 'Viento, lucha y sol', decimo album della band." },
+    { "year": 2010, "event": "Esce il doppio live 'Check Point Kreuzberg - Live at SO36 - Berlin', registrato a Berlino il 5 dicembre 2009." },
+    { "year": 2015, "event": "Japan Tour sold-out. Il pubblico giapponese canta i brani a memoria: la Banda Bassotti è un'istituzione a Tokyo." },
+    { "year": 2018, "event": "L'11 dicembre muore Angelo 'Sigaro' Conti (1956-2018), chitarrista e voce storica della band. La perdita è devastante per tutto il mondo ska-punk." },
+    { "year": 2021, "event": "Esce 'Avanti uniti', il nuovo album della band che conferma la loro vitalità e il messaggio di lotta." }
+  ],
+
+  "members": [
+    {
+      "name": "Angelo 'Sigaro' Conti",
+      "role": "Chitarra, Voce",
+      "since": 1987,
+      "until": 2018,
+      "active": false,
+      "bio": "Operaio edile, autore della maggior parte dei testi, voce e cuore pulsante della Banda. Aveva partecipato personalmente alla costruzione di una scuola in Nicaragua. Scompare l'11 dicembre 2018 lasciando un vuoto incolmabile."
+    },
+    {
+      "name": "Gian Paolo 'Picchio' Picchiami",
+      "role": "Voce",
+      "since": 1987,
+      "active": true,
+      "bio": "Voce storica e anima della Banda insieme a Sigaro. È la voce principale della formazione attuale."
+    },
+    {
+      "name": "Fabio 'Scopa' Santarelli",
+      "role": "Chitarra, Cori",
+      "since": 1987,
+      "active": true,
+      "bio": "Chitarrista storico e cori. Uno dei fondatori della band."
+    },
+    {
+      "name": "Michele Frontino",
+      "role": "Basso",
+      "since": 1994,
+      "active": true,
+      "bio": "Bassista della formazione dal 1994, quando ha preso il posto di Fabrizia."
+    },
+    {
+      "name": "Francesco 'Sandokan' Antonozzi",
+      "role": "Voce, Cori, Trombone",
+      "since": 1992,
+      "active": true,
+      "bio": "Multifunzione nella sezione fiati e voce, presente dalla prima formazione ufficiale."
+    },
+    {
+      "name": "Michele Fortunato",
+      "role": "Cori, Trombone",
+      "since": 2001,
+      "active": true,
+      "bio": "Entrato nella band alla reunion del 2001 dalla sezione fiati dei Ramiccia."
+    },
+    {
+      "name": "Maurizio Gregori",
+      "role": "Cori, Sax",
+      "since": 1992,
+      "active": true,
+      "bio": "Sassofonista e cori, presente dalla prima formazione ufficiale."
+    },
+    {
+      "name": "Giovanni Todaro",
+      "role": "Cori, Tromba",
+      "since": 2001,
+      "active": true,
+      "bio": "Trombettista entrato nella band alla reunion del 2001."
+    },
+    {
+      "name": "Enrico Luciani",
+      "role": "Chitarra",
+      "since": 2008,
+      "active": true,
+      "bio": "Chitarrista della formazione attuale."
+    },
+    {
+      "name": "Mattia Passamonti",
+      "role": "Batteria",
+      "since": 2022,
+      "active": true,
+      "bio": "Batterista della formazione attuale."
+    },
+    {
+      "name": "David Cacchione",
+      "role": "Manager",
+      "since": 1987,
+      "active": true,
+      "bio": "Manager storico della band e organizzatore instancabile. Ha scritto 'Una vita intera. Memorie di un operaio Internazionalista' (Hellnation Libri, 2018)."
+    },
+    {
+      "name": "Luca Fornasier",
+      "role": "Road Manager, Booking",
+      "since": 1992,
+      "active": true,
+      "bio": "Road manager e responsabile booking della band."
+    },
+    {
+      "name": "Peppe Gugliotta",
+      "role": "Batteria",
+      "since": 1993,
+      "until": 2008,
+      "active": false,
+      "bio": "Batterista storico della band dal 1993 al 2008 (con pausa 1996-2001)."
+    },
+    {
+      "name": "Sandro Travarelli",
+      "role": "Tromba",
+      "since": 2001,
+      "until": 2020,
+      "active": false,
+      "bio": "Trombettista presente dalla reunion del 2001 fino al 2020."
+    },
+    {
+      "name": "Fabrizia",
+      "role": "Basso",
+      "since": 1987,
+      "until": 1994,
+      "active": false,
+      "bio": "Bassista della formazione originale dal 1987 al 1994."
+    }
+  ],
+
+  "awards": []
+}

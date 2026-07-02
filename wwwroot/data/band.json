@@ -1,0 +1,24 @@
+{
+  "id": "bandabassotti",
+  "name": "Banda Bassotti",
+  "affiliateLink": null,
+  "tagline": "Ska Punk Antifascista dal 1987",
+  "founded": 1987,
+  "origin": "Roma, Italia",
+  "genre": [
+    "Ska Punk",
+    "Oi!",
+    "Combat Rock",
+    "Punk Rock"
+  ],
+  "heroImage": "hero.jpg",
+  "bio": "La Banda Bassotti nasce nel 1987 nei cantieri romani da un gruppo di operai, muratori e disoccupati gi\u00E0 attivi nei movimenti per il diritto alla casa e nella solidariet\u00E0 internazionale verso Nicaragua, El Salvador e Palestina. Ispirandosi ai The Clash e ai The Specials, diventano rapidamente una delle band pi\u00F9 iconiche dello ska-punk e combat rock italiano e internazionale. Con canzoni politicizzate, impegno antifascista e sonorit\u00E0 energiche, hanno portato il loro messaggio dai centri sociali di Roma fino in America Latina e in Giappone. Hanno venduto oltre 200.000 dischi e suonato in tutto il mondo!",
+  "social": {
+    "facebook": "https://www.facebook.com/bandabassottiband",
+    "instagram": null,
+    "twitter": null,
+    "youtube": "https://www.youtube.com/@BandaBassottiOfficial",
+    "spotify": "https://open.spotify.com/artist/5mRMbCg7wFpBR7GGaEkFXy"
+  },
+  "disclaimer": null
+}

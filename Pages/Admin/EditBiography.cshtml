@@ -1,0 +1,175 @@
+@page "/Admin/EditBiography"
+@model RockAdmin.Pages.Admin.EditBiographyModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica Biografia</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 200px; font-family: 'Segoe UI'; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-danger { background: #dc3545; color: white; padding: 4px 8px; font-size: 0.8rem; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+        
+        .dyn-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .dyn-table th, .dyn-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+        .dyn-table input, .dyn-table textarea { padding: 6px; }
+        .dyn-table textarea { min-height: 40px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Gestione Biografia</h1>
+        <a href="/Admin/Index" class="btn btn-secondary">Torna alla Dashboard</a>
+    </header>
+    <div class="container">
+        <form method="post" id="bioForm">
+            @if (Model.IsSuccess)
+            {
+                <div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">Modifiche salvate con successo!</div>
+            }
+
+            <div class="card">
+                <h2>Storia Principale</h2>
+                <div class="form-group">
+                    <label>Testo della Storia (supporta \n per i ritorni a capo)</label>
+                    <textarea asp-for="BioData.Story"></textarea>
+                </div>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2>Timeline (Eventi Storici)</h2>
+                    <button type="button" class="btn btn-secondary" onclick="addTimelineEvent()">+ Aggiungi Evento</button>
+                </div>
+                <table class="dyn-table" id="timelineTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Anno</th>
+                            <th>Descrizione Evento</th>
+                            <th style="width: 50px;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timelineBody">
+                        @for (int i = 0; i < Model.BioData.Timeline.Count; i++)
+                        {
+                            <tr>
+                                <td><input type="number" name="BioData.Timeline[@i].Year" value="@Model.BioData.Timeline[i].Year" required /></td>
+                                <td><textarea name="BioData.Timeline[@i].Event" required>@Model.BioData.Timeline[i].Event</textarea></td>
+                                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexTimeline();">X</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MEMBERS -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2>Membri della Band</h2>
+                    <button type="button" class="btn btn-secondary" onclick="addMember()">+ Aggiungi Membro</button>
+                </div>
+                <table class="dyn-table" id="membersTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Ruolo</th>
+                            <th style="width: 80px;">Dal (Anno)</th>
+                            <th style="width: 80px;">Al (Anno)</th>
+                            <th style="width: 60px;">Attivo</th>
+                            <th>Bio / Note</th>
+                            <th style="width: 50px;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersBody">
+                        @for (int i = 0; i < Model.BioData.Members.Count; i++)
+                        {
+                            <tr>
+                                <td><input type="text" name="BioData.Members[@i].Name" value="@Model.BioData.Members[i].Name" required /></td>
+                                <td><input type="text" name="BioData.Members[@i].Role" value="@Model.BioData.Members[i].Role" required /></td>
+                                <td><input type="number" name="BioData.Members[@i].Since" value="@Model.BioData.Members[i].Since" required /></td>
+                                <td><input type="number" name="BioData.Members[@i].Until" value="@Model.BioData.Members[i].Until" /></td>
+                                <td><input type="checkbox" name="BioData.Members[@i].Active" value="true" @(Model.BioData.Members[i].Active ? "checked" : "") /></td>
+                                <td><textarea name="BioData.Members[@i].Bio">@Model.BioData.Members[i].Bio</textarea></td>
+                                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexMembers();">X</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Nota: la checkbox "Attivo" deve essere spuntata se il membro fa ancora parte della band. Se il membro non è più nella band, inserire l'anno in "Al (Anno)" e togliere la spunta da "Attivo".</p>
+            </div>
+
+            <div class="card">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Biografia Completa</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function addTimelineEvent() {
+            var tbody = document.getElementById('timelineBody');
+            var i = tbody.children.length;
+            var tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="number" name="BioData.Timeline[${i}].Year" value="${new Date().getFullYear()}" required /></td>
+                <td><textarea name="BioData.Timeline[${i}].Event" required></textarea></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexTimeline();">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function reindexTimeline() {
+            var rows = document.getElementById('timelineBody').children;
+            for (var i = 0; i < rows.length; i++) {
+                var inputs = rows[i].querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, '[' + i + ']');
+                });
+            }
+        }
+
+        function addMember() {
+            var tbody = document.getElementById('membersBody');
+            var i = tbody.children.length;
+            var tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="text" name="BioData.Members[${i}].Name" value="" required /></td>
+                <td><input type="text" name="BioData.Members[${i}].Role" value="" required /></td>
+                <td><input type="number" name="BioData.Members[${i}].Since" value="${new Date().getFullYear()}" required /></td>
+                <td><input type="number" name="BioData.Members[${i}].Until" value="" /></td>
+                <td><input type="checkbox" name="BioData.Members[${i}].Active" value="true" checked /></td>
+                <td><textarea name="BioData.Members[${i}].Bio"></textarea></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexMembers();">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function reindexMembers() {
+            var rows = document.getElementById('membersBody').children;
+            for (var i = 0; i < rows.length; i++) {
+                var inputs = rows[i].querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, '[' + i + ']');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

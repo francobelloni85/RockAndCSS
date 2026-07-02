@@ -1,0 +1,151 @@
+@page "/Admin/Albums/Edit"
+@model RockAdmin.Pages.Admin.Albums.EditModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>@(string.IsNullOrEmpty(Model.AlbumItem.Title) ? "Nuovo Album" : "Modifica Album")</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+        
+        /* Tracklist table styling */
+        .tracklist-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .tracklist-table th, .tracklist-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+        .tracklist-table input { padding: 6px; }
+        .handle { cursor: grab; font-size: 1.2rem; color: #999; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="margin:0;font-size:1.5rem">@(string.IsNullOrEmpty(Model.AlbumItem.Title) ? "Nuovo Album" : "Modifica Album")</h1>
+    </header>
+    <div class="container">
+        <form method="post" id="albumForm">
+            <input type="hidden" asp-for="OriginalSlug" />
+
+            <div class="card">
+                <h2>Informazioni Generali</h2>
+                <div class="form-group">
+                    <label>Titolo Album</label>
+                    <input type="text" asp-for="AlbumItem.Title" required />
+                </div>
+                
+                <div class="form-group">
+                    <label>Slug Univoco (es: avanzo-de-cantiere)</label>
+                    <input type="text" asp-for="AlbumItem.Slug" required />
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Anno</label>
+                        <input type="number" asp-for="AlbumItem.Year" required />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Copertina (Percorso)</label>
+                        <input type="text" asp-for="AlbumItem.Cover" placeholder="es. avanzo.jpg" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Etichetta</label>
+                        <input type="text" asp-for="AlbumItem.Label" />
+                    </div>
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Genere</label>
+                        <input type="text" asp-for="AlbumItem.Genre" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Tipo (studio, live, ep)</label>
+                        <input type="text" asp-for="AlbumItem.Type" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrizione / Recensione</label>
+                    <textarea asp-for="AlbumItem.Description"></textarea>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2>Tracklist (Tracce)</h2>
+                    <button type="button" class="btn btn-secondary" onclick="addTrack()">+ Aggiungi Traccia</button>
+                </div>
+                
+                <table class="tracklist-table" id="tracklist">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>Titolo Traccia</th>
+                            <th style="width: 100px;">Durata</th>
+                            <th style="width: 200px;">Song Slug (collegamento)</th>
+                            <th style="width: 50px;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tracklistBody">
+                        @for (int i = 0; i < Model.AlbumItem.Tracklist.Count; i++)
+                        {
+                            <tr>
+                                <td><input type="number" name="AlbumItem.Tracklist[@i].TrackNumber" value="@Model.AlbumItem.Tracklist[i].TrackNumber" style="width: 50px;" required /></td>
+                                <td><input type="text" name="AlbumItem.Tracklist[@i].Title" value="@Model.AlbumItem.Tracklist[i].Title" required /></td>
+                                <td><input type="text" name="AlbumItem.Tracklist[@i].Duration" value="@Model.AlbumItem.Tracklist[i].Duration" placeholder="es. 3:45" /></td>
+                                <td><input type="text" name="AlbumItem.Tracklist[@i].SongSlug" value="@Model.AlbumItem.Tracklist[i].SongSlug" placeholder="se ha un testo" /></td>
+                                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexTracks();">X</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Album Completo</button>
+                    <a href="/Admin/Albums" class="btn btn-secondary">Annulla</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function addTrack() {
+            var tbody = document.getElementById('tracklistBody');
+            var nextIndex = tbody.children.length;
+            var nextTrackNumber = nextIndex + 1;
+            
+            var tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="number" name="AlbumItem.Tracklist[${nextIndex}].TrackNumber" value="${nextTrackNumber}" style="width: 50px;" required /></td>
+                <td><input type="text" name="AlbumItem.Tracklist[${nextIndex}].Title" value="" required /></td>
+                <td><input type="text" name="AlbumItem.Tracklist[${nextIndex}].Duration" placeholder="es. 3:45" /></td>
+                <td><input type="text" name="AlbumItem.Tracklist[${nextIndex}].SongSlug" placeholder="se ha un testo" /></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('tr').remove(); reindexTracks();">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function reindexTracks() {
+            var rows = document.getElementById('tracklistBody').children;
+            for (var i = 0; i < rows.length; i++) {
+                var inputs = rows[i].querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, '[' + i + ']');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

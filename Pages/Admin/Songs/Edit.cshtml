@@ -1,0 +1,97 @@
+@page "/Admin/Songs/Edit"
+@model RockAdmin.Pages.Admin.Songs.EditModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>@(string.IsNullOrEmpty(Model.SongItem.Title) ? "Nuova Canzone" : "Modifica Canzone")</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 80px; }
+        .editor { min-height: 400px; font-family: 'Courier New', Courier, monospace; white-space: pre; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+        .slug-hint { font-size: 0.8rem; color: #666; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="margin:0;font-size:1.5rem">@(string.IsNullOrEmpty(Model.SongItem.Title) ? "Nuova Canzone" : "Modifica Canzone")</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <form method="post">
+                <input type="hidden" asp-for="OriginalSlug" />
+
+                <div class="form-group">
+                    <label>Titolo Canzone</label>
+                    <input type="text" asp-for="SongItem.Title" required />
+                </div>
+                
+                <div class="form-group">
+                    <label>Slug Univoco (es: bella-ciao-song)</label>
+                    <input type="text" asp-for="SongItem.Slug" required />
+                    <div class="slug-hint">Senza spazi, usato nell'URL e come ID. Se lo cambi e la canzone è in un album, ricordati di aggiornare anche la tracklist dell'album!</div>
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Album Slug (Appartenenza)</label>
+                        <input type="text" asp-for="SongItem.AlbumSlug" placeholder="es. avanzo-de-cantiere" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Anno</label>
+                        <input type="number" asp-for="SongItem.Year" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Durata (es. 3:45)</label>
+                        <input type="text" asp-for="SongItem.Duration" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Autori (Separati da virgola)</label>
+                    <input type="text" asp-for="WritersString" placeholder="es. Banda Bassotti, Angelo Conti" />
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>YouTube ID</label>
+                        <input type="text" asp-for="SongItem.YoutubeId" placeholder="es. kFTWSKfqHiM" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>URL Testi Esterno (opzionale)</label>
+                        <input type="text" asp-for="SongItem.LyricsUrl" placeholder="https://..." />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Estratto (Breve frase della canzone)</label>
+                    <textarea asp-for="SongItem.Excerpt"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Testo Completo</label>
+                    <textarea asp-for="SongItem.Lyrics" class="editor"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Canzone</button>
+                    <a href="/Admin/Songs" class="btn btn-secondary">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

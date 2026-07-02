@@ -1,0 +1,41 @@
+@page "/Admin/AuditLog"
+@model RockAdmin.Pages.Admin.AuditLogModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Log Eventi Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .btn { padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+        .log-container { background: #1e1e1e; color: #00ff00; font-family: 'Courier New', Courier, monospace; padding: 1rem; border-radius: 4px; min-height: 300px; max-height: 600px; overflow-y: auto; white-space: pre-wrap; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Log Eventi Dashboard</h1>
+        <a href="/Admin/Index" class="btn btn-secondary">Torna alla Dashboard</a>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Storico Operazioni Admin</h2>
+            <p style="color: #666; font-size: 0.9rem;">Questo log registra gli accessi alla dashboard e le modifiche effettuate ai file JSON.</p>
+            <div class="log-container">@if(string.IsNullOrEmpty(Model.LogContent)) { <span>Nessun evento registrato.</span> } else { @Model.LogContent }</div>
+            <div style="margin-top: 1rem;">
+                <form method="post" asp-page-handler="Clear" onsubmit="return confirm('Sicuro di voler svuotare il log?');">
+                    <button type="submit" class="btn btn-secondary">Svuota Log</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

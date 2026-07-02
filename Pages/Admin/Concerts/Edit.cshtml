@@ -1,0 +1,85 @@
+@page "/Admin/Concerts/Edit"
+@model RockAdmin.Pages.Admin.Concerts.EditModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>@(string.IsNullOrEmpty(Model.ConcertItem.Venue) ? "Nuovo Concerto" : "Modifica Concerto")</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="date"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="margin:0;font-size:1.5rem">@(string.IsNullOrEmpty(Model.ConcertItem.Venue) ? "Nuovo Concerto" : "Modifica Concerto")</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <form method="post">
+                <input type="hidden" asp-for="ConcertItem.Id" />
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Data</label>
+                        <input type="date" asp-for="ConcertItem.Date" required />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Luogo (Venue)</label>
+                        <input type="text" asp-for="ConcertItem.Venue" required />
+                    </div>
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Città</label>
+                        <input type="text" asp-for="ConcertItem.City" required />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Nazione</label>
+                        <input type="text" asp-for="ConcertItem.Country" required />
+                    </div>
+                </div>
+
+                <div style="display:flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Nome Tour</label>
+                        <input type="text" asp-for="ConcertItem.Tour" />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Status (past / upcoming)</label>
+                        <input type="text" asp-for="ConcertItem.Status" required />
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Affluenza (numero)</label>
+                        <input type="number" asp-for="ConcertItem.Attendance" />
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Note aggiuntive / Descrizione</label>
+                    <textarea asp-for="ConcertItem.Notes"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Concerto</button>
+                    <a href="/Admin/Concerts" class="btn btn-secondary">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

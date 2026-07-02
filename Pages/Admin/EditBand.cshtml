@@ -1,0 +1,101 @@
+@page "/Admin/EditBand"
+@model RockAdmin.Pages.Admin.EditBandModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica Info Band</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        textarea { resize: vertical; min-height: 120px; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-primary:hover { background: #a01830; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-secondary:hover { background: #ddd; }
+        .success-msg { background: #d4edda; color: #155724; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>RockAdmin - Modifica band.json</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            @if (Model.IsSuccess)
+            {
+                <div class="success-msg">Modifiche salvate con successo!</div>
+            }
+
+            <form method="post">
+                <input type="hidden" asp-for="Band.Id" />
+                <input type="hidden" asp-for="Band.HeroImage" />
+
+                <div class="form-group">
+                    <label>Nome Band</label>
+                    <input type="text" asp-for="Band.Name" required />
+                </div>
+                
+                <div class="form-group">
+                    <label>Tagline (Sottotitolo)</label>
+                    <input type="text" asp-for="Band.Tagline" />
+                </div>
+
+                <div class="form-group">
+                    <label>Anno di fondazione</label>
+                    <input type="number" asp-for="Band.Founded" />
+                </div>
+
+                <div class="form-group">
+                    <label>Origine (Città, Paese)</label>
+                    <input type="text" asp-for="Band.Origin" />
+                </div>
+
+                <div class="form-group">
+                    <label>Biografia</label>
+                    <textarea asp-for="Band.Bio"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Amazon Affiliate Link (Per il banner)</label>
+                    <input type="text" asp-for="Band.AffiliateLink" placeholder="https://www.amazon.it/?tag=..." />
+                </div>
+
+                <h3>Link Social</h3>
+                <div class="form-group">
+                    <label>Facebook</label>
+                    <input type="text" asp-for="Band.Social.Facebook" />
+                </div>
+                <div class="form-group">
+                    <label>Instagram</label>
+                    <input type="text" asp-for="Band.Social.Instagram" />
+                </div>
+                <div class="form-group">
+                    <label>YouTube</label>
+                    <input type="text" asp-for="Band.Social.Youtube" />
+                </div>
+                <div class="form-group">
+                    <label>Spotify</label>
+                    <input type="text" asp-for="Band.Social.Spotify" />
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+                    <a href="/Admin/Index" class="btn btn-secondary">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

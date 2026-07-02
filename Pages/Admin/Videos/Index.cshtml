@@ -1,0 +1,68 @@
+@page "/Admin/Videos"
+@model RockAdmin.Pages.Admin.Videos.IndexModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Video</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .top-actions { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+        .btn { padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-danger { background: #dc3545; color: white; padding: 4px 8px; font-size: 0.8rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f9f9f9; }
+        .actions { display: flex; gap: 8px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Gestione Video</h1>
+        <a href="/Admin/Index" class="btn btn-secondary">Torna alla Dashboard</a>
+    </header>
+    <div class="container">
+        <div class="card">
+            <div class="top-actions">
+                <h2>Elenco Video (@Model.Videos.Count)</h2>
+                <a href="/Admin/Videos/Edit" class="btn btn-primary">+ Aggiungi Video</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Titolo</th>
+                        <th>Categoria</th>
+                        <th>YouTube ID</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model.Videos)
+                    {
+                        <tr>
+                            <td><strong>@v.Title</strong></td>
+                            <td>@v.Category</td>
+                            <td>@v.YoutubeId</td>
+                            <td class="actions">
+                                <a href="/Admin/Videos/Edit?id=@v.Id" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">Modifica</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@v.Id" style="display:inline;" onsubmit="return confirm('Sei sicuro di voler eliminare questo video?');">
+                                    <button type="submit" class="btn btn-danger">Elimina</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

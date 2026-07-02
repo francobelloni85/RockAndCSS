@@ -1,0 +1,86 @@
+[
+  {
+    "id": "bb-photo-001",
+    "src": "gallery/bassotti-live-primo-maggio.jpg",
+    "caption": "Banda Bassotti live al Concertone del Primo Maggio, Piazza San Giovanni, Roma",
+    "year": 2023,
+    "tags": ["live", "roma", "primo-maggio"]
+  },
+  {
+    "id": "bb-photo-002",
+    "src": "gallery/bassotti-sigaro-palco.jpg",
+    "caption": "Angelo 'Sigaro' Conti sul palco con la sua chitarra. Una delle ultime fotografie live.",
+    "year": 2016,
+    "tags": ["sigaro", "live", "chitarra"]
+  },
+  {
+    "id": "bb-photo-003",
+    "src": "gallery/bassotti-japan-2015.jpg",
+    "caption": "Japan Tour 2015 – Club Quattro, Tokyo. Sold-out e pubblico in delirio.",
+    "year": 2015,
+    "tags": ["giappone", "tokyo", "live", "tour"]
+  },
+  {
+    "id": "bb-photo-004",
+    "src": "gallery/bassotti-berlino-so36.jpg",
+    "caption": "Banda Bassotti al leggendario SO36 di Berlino, dicembre 2009. Concerto registrato come doppio live.",
+    "year": 2009,
+    "tags": ["berlino", "so36", "live", "germania"]
+  },
+  {
+    "id": "bb-photo-005",
+    "src": "gallery/bassotti-reunion-2001.jpg",
+    "caption": "La reunion del 17 marzo 2001 al Villaggio Globale di Roma. 9.000 persone davanti al palco.",
+    "year": 2001,
+    "tags": ["reunion", "villaggio-globale", "roma", "2001"]
+  },
+  {
+    "id": "bb-photo-006",
+    "src": "gallery/bassotti-fiati.jpg",
+    "caption": "La sezione fiati in azione: tromba, trombone e sax – il marchio sonoro della Banda Bassotti.",
+    "year": 2019,
+    "tags": ["fiati", "live", "sax", "tromba"]
+  },
+  {
+    "id": "bb-photo-007",
+    "src": "gallery/bassotti-nicaragua.jpg",
+    "caption": "I fondatori della band durante i lavori di costruzione della scuola a MuiMui, Nicaragua, anni '80.",
+    "year": 1984,
+    "tags": ["nicaragua", "solidarietà", "storia", "origini"]
+  },
+  {
+    "id": "bb-photo-008",
+    "src": "gallery/bassotti-cantiere.jpg",
+    "caption": "Sigaro e Picchio al lavoro in cantiere, Roma. Da operai a musicisti, senza mai smettere di essere operai.",
+    "year": 1990,
+    "tags": ["cantiere", "sigaro", "picchio", "storia", "origini"]
+  },
+  {
+    "id": "bb-photo-009",
+    "src": "gallery/bassotti-paises-bascos.jpg",
+    "caption": "Registrazioni di 'Avanzo de cantiere' nei Paesi Baschi con Kaki Arkarazo (Negu Gorriak), 1995.",
+    "year": 1995,
+    "tags": ["paesi-baschi", "studio", "registrazioni", "kaki-arkarazo"]
+  },
+  {
+    "id": "bb-photo-010",
+    "src": "gallery/bassotti-berlino-2022.jpg",
+    "caption": "Banda Bassotti all'UZ-Pressefest di Berlino, agosto 2022. No Pasaran.",
+    "year": 2022,
+    "tags": ["berlino", "live", "2022", "no-pasaran"]
+  },
+  {
+    "id": "bb-photo-011",
+    "src": "gallery/bassotti-roma-testaccio-2012.jpg",
+    "caption": "Dinamo Fest al Testaccio, Roma 2012. La Città dell'altra economia ospita la band davanti a migliaia di persone.",
+    "year": 2012,
+    "tags": ["roma", "testaccio", "live", "dinamo-fest"]
+  },
+  {
+    "id": "bb-photo-012",
+    "src": "gallery/bassotti-el-salvador-1994.jpg",
+    "caption": "Concerto in El Salvador per le prime elezioni libere, 1994. La band suona 'Bella ciao' davanti a un pubblico commosso.",
+    "year": 1994,
+    "tags": ["el-salvador", "solidarietà", "storia", "1994"]
+  }
+]

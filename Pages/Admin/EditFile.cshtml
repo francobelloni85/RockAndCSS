@@ -1,0 +1,74 @@
+@page "/Admin/EditFile"
+@model RockAdmin.Pages.Admin.EditFileModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifica @Model.FileName</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-primary:hover { background: #a01830; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-secondary:hover { background: #ddd; }
+        .success-msg { background: #d4edda; color: #155724; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .error-msg { background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        
+        textarea.editor { 
+            width: 100%; 
+            height: 600px; 
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: 14px; 
+            padding: 15px; 
+            background: #272822; 
+            color: #f8f8f2; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+            line-height: 1.5; 
+            white-space: pre; 
+            overflow-wrap: normal; 
+            overflow-x: scroll;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Editor JSON: @Model.FileName</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <p>Attenzione: assicurati che la sintassi JSON sia corretta (virgolette, virgole). Il sistema bloccherà il salvataggio in caso di errori gravi.</p>
+            
+            @if (Model.IsSuccess)
+            {
+                <div class="success-msg">Modifiche salvate con successo!</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="error-msg">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <input type="hidden" asp-for="FileName" />
+                
+                <textarea class="editor" asp-for="FileContent" spellcheck="false"></textarea>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+                    <a href="/Admin/Index" class="btn btn-secondary">Annulla / Torna alla Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

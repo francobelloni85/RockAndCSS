@@ -1,0 +1,125 @@
+[
+  {
+    "id": "bassotti-001",
+    "date": "2023-05-01",
+    "venue": "Piazza San Giovanni",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "Concertone del Primo Maggio",
+    "status": "past",
+    "attendance": 100000,
+    "notes": "L'ennesima partecipazione storica della band al Concertone del Primo Maggio di Roma. La piazza esplode a ogni ritornello di 'Figli della stessa rabbia'."
+  },
+  {
+    "id": "bassotti-002",
+    "date": "2022-08-01",
+    "venue": "UZ-Pressefest",
+    "city": "Berlino",
+    "country": "Germania",
+    "tour": "European Tour 2022",
+    "status": "past",
+    "notes": "Concerto antifascista all'UZ-Pressefest di Berlino. La Banda porta il messaggio No Pasaran a un pubblico internazionale. Disponibile su YouTube (ID: oHhwUCFYGy0)."
+  },
+  {
+    "id": "bassotti-003",
+    "date": "2021-04-25",
+    "venue": "Festa della Liberazione",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "76° Anniversario della Liberazione",
+    "status": "past",
+    "notes": "Concerto in streaming per il 76° anniversario della Liberazione, durante le restrizioni da pandemia."
+  },
+  {
+    "id": "bassotti-004",
+    "date": "2019-06-01",
+    "venue": "Centro Sociale Acrobax",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "La brigata internazionale Tour",
+    "status": "past",
+    "notes": "Presentazione live del progetto 'La brigata internazionale', raccolta delle canzoni più iconiche della band."
+  },
+  {
+    "id": "bassotti-005",
+    "date": "2018-04-25",
+    "venue": "Festa della Liberazione",
+    "city": "Milano",
+    "country": "Italia",
+    "tour": "Festa della Liberazione",
+    "status": "past",
+    "notes": "Uno degli ultimi concerti con la presenza di Angelo 'Sigaro' Conti, scomparso l'11 dicembre 2018."
+  },
+  {
+    "id": "bassotti-006",
+    "date": "2015-10-10",
+    "venue": "Club Quattro",
+    "city": "Tokyo",
+    "country": "Giappone",
+    "tour": "Japan Tour 2015",
+    "status": "past",
+    "notes": "Sold-out al Club Quattro di Tokyo. Il pubblico giapponese canta in italiano a memoria. La Banda Bassotti è un'istituzione in Giappone."
+  },
+  {
+    "id": "bassotti-007",
+    "date": "2015-10-12",
+    "venue": "Osaka Muse",
+    "city": "Osaka",
+    "country": "Giappone",
+    "tour": "Japan Tour 2015",
+    "status": "past",
+    "notes": "Seconda data giapponese del tour 2015. Altro sold-out, altra notte indimenticabile."
+  },
+  {
+    "id": "bassotti-008",
+    "date": "2012-06-21",
+    "venue": "Città dell'altra economia – Dinamo Fest",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "Dinamo Fest 2012",
+    "status": "past",
+    "notes": "Concerto al Testaccio registrato e pubblicato su YouTube. Include 'Figli della stessa rabbia' e 'Stalingrado' live."
+  },
+  {
+    "id": "bassotti-009",
+    "date": "2009-12-05",
+    "venue": "SO36",
+    "city": "Berlino",
+    "country": "Germania",
+    "tour": "Check Point Kreuzberg Tour",
+    "status": "past",
+    "notes": "Concerto registrato e pubblicato come doppio album live 'Check Point Kreuzberg – Live at SO36 Berlin' (2010). Uno dei concerti più intensi della loro storia."
+  },
+  {
+    "id": "bassotti-010",
+    "date": "2004-05-01",
+    "venue": "Piazza San Giovanni",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "Concertone del Primo Maggio",
+    "status": "past",
+    "attendance": 80000,
+    "notes": "Una delle partecipazioni storiche al Concertone durante il periodo di promozione di 'Amore e odio'."
+  },
+  {
+    "id": "bassotti-011",
+    "date": "2001-03-17",
+    "venue": "Centro Sociale Villaggio Globale",
+    "city": "Roma",
+    "country": "Italia",
+    "tour": "Reunion Tour 2001",
+    "status": "past",
+    "attendance": 9000,
+    "notes": "Il concerto della leggendaria reunion. Davanti a 9.000 persone la Banda Bassotti torna live dopo cinque anni di scioglimento. Registrato come doppio live 'Un altro giorno d'amore'."
+  },
+  {
+    "id": "bassotti-012",
+    "date": "1994-03-01",
+    "venue": "Teatro National",
+    "city": "San Salvador",
+    "country": "El Salvador",
+    "tour": "Solidarity Tour – El Salvador",
+    "status": "past",
+    "notes": "Storico concerto in El Salvador in occasione delle prime elezioni libere dopo undici anni di guerra civile. La band suona 'Bella ciao' di fronte a un pubblico commosso."
+  }
+]

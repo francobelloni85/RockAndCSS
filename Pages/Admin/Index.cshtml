@@ -1,0 +1,136 @@
+@page "/Admin/Index"
+@model RockAdmin.Pages.Admin.IndexModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>RockAdmin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 1.5rem; }
+        .logout-btn { color: white; text-decoration: none; font-weight: bold; background: rgba(0,0,0,0.2); padding: 6px 12px; border-radius: 4px; }
+        .logout-btn:hover { background: rgba(0,0,0,0.4); }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .card h2 { margin-top: 0; color: #222; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+        .action-list { list-style: none; padding: 0; }
+        .action-list li { margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fafafa; border: 1px solid #eee; border-radius: 4px; }
+        .action-list li:hover { background: #f0f0f0; }
+        .action-info strong { display: block; font-size: 1.1rem; color: #c41e3a; }
+        .action-info span { font-size: 0.9rem; color: #666; }
+        .btn { background: #222; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; }
+        .btn:hover { background: #444; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="display:flex; align-items:center; gap: 8px;">
+            <a href="/Admin/Index" style="color: white; text-decoration: none;">
+                🏠 RockAdmin Dashboard
+            </a>
+        </h1>
+        <div>
+            <a href="/" target="_blank" class="logout-btn" style="background: rgba(255,255,255,0.2); margin-right: 10px;">Sito Pubblico (Indice)</a>
+            <a href="/Admin/Logout" class="logout-btn">Esci</a>
+        </div>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Gestione Contenuti (wwwroot/data)</h2>
+            <p>Seleziona il file JSON che desideri modificare.</p>
+            <ul class="action-list">
+                <li>
+                    <div class="action-info">
+                        <strong>Informazioni Generali Band</strong>
+                        <span>Form grafico guidato (band.json)</span>
+                    </div>
+                    <a href="/Admin/EditBand" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Discografia (Album)</strong>
+                        <span>Form grafico guidato (albums.json)</span>
+                    </div>
+                    <a href="/Admin/Albums" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Testi (Canzoni)</strong>
+                        <span>Form grafico guidato (songs.json)</span>
+                    </div>
+                    <a href="/Admin/Songs" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Concerti (Live Storici)</strong>
+                        <span>Form grafico guidato (concerts.json)</span>
+                    </div>
+                    <a href="/Admin/Concerts" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Articoli del Blog</strong>
+                        <span>Form grafico guidato (blog.json)</span>
+                    </div>
+                    <a href="/Admin/Blog" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Biografia</strong>
+                        <span>Form grafico guidato (biography.json)</span>
+                    </div>
+                    <a href="/Admin/EditBiography" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Video YouTube</strong>
+                        <span>Form grafico guidato (videos.json)</span>
+                    </div>
+                    <a href="/Admin/Videos" class="btn">Modifica</a>
+                </li>
+                <li>
+                    <div class="action-info">
+                        <strong>Galleria Fotografica</strong>
+                        <span>Form grafico guidato (gallery.json)</span>
+                    </div>
+                    <a href="/Admin/Gallery" class="btn">Modifica</a>
+                </li>
+            </ul>
+            <p style="text-align:right; margin-top: 2rem;"><a href="/" target="_blank">← Vai al sito pubblico</a></p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button onclick="toggleAdvanced()" class="btn btn-secondary" style="border: 1px solid #ccc;">Mostra/Nascondi Editor JSON Avanzato</button>
+        </div>
+
+        <div class="card" id="advanced-section" style="display: none;">
+            <h2>Modalità Avanzata (Editor RAW JSON)</h2>
+            <p style="color: #c41e3a; font-size: 0.9rem; margin-bottom: 1rem;">Attenzione: modificando direttamente il codice JSON rischi di "rompere" l'applicazione se dimentichi virgole o parentesi. Usa queste opzioni solo se strettamente necessario.</p>
+            <ul class="action-list">
+                <li><div class="action-info"><strong>albums.json</strong></div><a href="/Admin/EditFile?file=albums.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>songs.json</strong></div><a href="/Admin/EditFile?file=songs.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>concerts.json</strong></div><a href="/Admin/EditFile?file=concerts.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>blog.json</strong></div><a href="/Admin/EditFile?file=blog.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>biography.json</strong></div><a href="/Admin/EditFile?file=biography.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>videos.json</strong></div><a href="/Admin/EditFile?file=videos.json" class="btn btn-secondary">Codice Raw</a></li>
+                <li><div class="action-info"><strong>gallery.json</strong></div><a href="/Admin/EditFile?file=gallery.json" class="btn btn-secondary">Codice Raw</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleAdvanced() {
+            var el = document.getElementById('advanced-section');
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

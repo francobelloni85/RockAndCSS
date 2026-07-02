@@ -1,0 +1,63 @@
+@page "/Admin/Gallery/Edit"
+@model RockAdmin.Pages.Admin.Gallery.EditModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>@(string.IsNullOrEmpty(Model.PhotoItem.Src) ? "Nuova Foto" : "Modifica Foto")</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; margin: 0; padding: 0; color: #333; }
+        .header { background: #c41e3a; color: white; padding: 1rem 2rem; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; }
+        .btn-primary { background: #c41e3a; color: white; }
+        .btn-secondary { background: #eee; color: #333; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="margin:0;font-size:1.5rem">@(string.IsNullOrEmpty(Model.PhotoItem.Src) ? "Nuova Foto" : "Modifica Foto")</h1>
+    </header>
+    <div class="container">
+        <div class="card">
+            <form method="post">
+                <input type="hidden" asp-for="PhotoItem.Id" />
+
+                <div class="form-group">
+                    <label>Percorso Immagine (es. gallery/foto.jpg) o URL assoluto</label>
+                    <input type="text" asp-for="PhotoItem.Src" required />
+                </div>
+                
+                <div class="form-group">
+                    <label>Didascalia (Caption)</label>
+                    <textarea asp-for="PhotoItem.Caption"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Anno</label>
+                    <input type="number" asp-for="PhotoItem.Year" />
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (Separati da virgola)</label>
+                    <input type="text" asp-for="TagsString" placeholder="es. live, roma, chitarra" />
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Salva Foto</button>
+                    <a href="/Admin/Gallery" class="btn btn-secondary">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

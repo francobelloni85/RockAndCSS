@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fan Site</title>
+  <meta name="description" content="">
+
+  <!-- GLightbox (gallery lightbox — CDN, no server needed) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css">
+
+  <!-- Base structural CSS (layout, components, animations) -->
+  <link rel="stylesheet" href="base.css">
+
+  <!-- Band theme CSS — injected dynamically by app.js -->
+  <link id="theme-css" rel="stylesheet" href="">
+</head>
+<body>
+
+  <!-- Navigation (rendered by nav.js) -->
+  <nav id="site-nav" class="site-nav" aria-label="Navigazione principale"></nav>
+
+  <!-- Page content (swapped on every route) -->
+  <main id="app" class="app-main">
+    <div class="page-loading">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- Affiliate Banner -->
+  <aside id="site-banner" class="site-banner" aria-label="Supporta il sito"></aside>
+
+  <!-- Footer (rendered once by app.js) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scroll-to-top button -->
+  <button id="scroll-top" class="scroll-top" aria-label="Torna in cima" title="Torna in cima">↑</button>
+
+  <!-- GLightbox JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+
+  <!-- Main app (ES Module) -->
+  <script type="module" src="app.js"></script>
+
+  <!-- Scroll-to-top logic (plain script, no module needed) -->
+  <script>
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+
+</body>
+</html>
