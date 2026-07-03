@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace RockAdmin.Pages.Admin;
 
+[EnableRateLimiting("BruteForceProtection")]
 public class LoginModel : PageModel
 {
     private readonly IConfiguration _configuration;
